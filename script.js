@@ -26,46 +26,56 @@ document.querySelectorAll(".nav-links-wrap a").forEach(el => {
 
 const formContainer = document.getElementById("google-form-container");
 const formLink = document.querySelector("[data-form-link]");
-
-if (FARM.googleFormUrl && !FARM.googleFormUrl.includes("YOUR_FORM_ID")) {
-  formLink.href = FARM.googleFormUrl;
-  formContainer.innerHTML = `
-    <a class="btn btn-dark form-open-btn" href="${FARM.googleFormUrl}" target="_blank" rel="noopener">Open Order Form ↗</a>
-    <p class="form-hint">If the form doesn't appear below, use the button above — it always works.</p>
-    <iframe
-      src="${FARM.googleFormUrl}?embedded=true"
-      title="Order Form"
-      style="width:100%;height:560px;border:0;border-radius:14px;background:#fff;margin-top:14px"
-      loading="lazy">
-    </iframe>`;
-} else {
-  formLink.href = "#";
-  formLink.addEventListener("click", e => {
-    e.preventDefault();
-    alert("Please add your Google Form URL in script.js.");
-  });
+if (formContainer && formLink) {
+  if (FARM.googleFormUrl && !FARM.googleFormUrl.includes("YOUR_FORM_ID")) {
+    formLink.href = FARM.googleFormUrl;
+    formContainer.innerHTML = `
+      <a class="btn btn-dark form-open-btn" href="${FARM.googleFormUrl}" target="_blank" rel="noopener">Open Order Form ↗</a>
+      <p class="form-hint">If the form doesn't appear below, use the button above — it always works.</p>
+      <iframe
+        src="${FARM.googleFormUrl}?embedded=true"
+        title="Order Form"
+        style="width:100%;height:560px;border:0;border-radius:14px;background:#fff;margin-top:14px"
+        loading="lazy">
+      </iframe>`;
+  } else {
+    formLink.href = "#";
+    formLink.addEventListener("click", e => {
+      e.preventDefault();
+      alert("Please add your Google Form URL in script.js.");
+    });
+  }
 }
 
 const qr = document.querySelector(".qr-placeholder");
-if (FARM.qrImage) {
+if (qr && FARM.qrImage) {
   qr.innerHTML = `<img src="${FARM.qrImage}" alt="Payment QR code" style="width:100%;height:100%;object-fit:contain">`;
   qr.style.background = "#fff";
 }
 
 const phoneLink = document.querySelector("[data-phone-link]");
-phoneLink.href = `tel:${FARM.phone}`;
+if (phoneLink) {
+  phoneLink.href = `tel:${FARM.phone}`;
+}
 
-const waLink = document.querySelector("[data-whatsapp-link]");
-waLink.href = `https://wa.me/${FARM.whatsapp}?text=${encodeURIComponent("Hello! I would like to order fresh dairy products.")}`;
-
-document.getElementById("copy-upi").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(FARM.upiId);
-    document.getElementById("copy-upi").textContent = "Copied!";
-    setTimeout(() => document.getElementById("copy-upi").textContent = "Copy", 1500);
-  } catch {
-    alert(`UPI ID: ${FARM.upiId}`);
-  }
+document.querySelectorAll("[data-whatsapp-link]").forEach(el => {
+  el.href = `https://wa.me/${FARM.whatsapp}?text=${encodeURIComponent("Hello! I would like to order fresh dairy products.")}`;
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const copyBtn = document.getElementById("copy-upi");
+if (copyBtn) {
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(FARM.upiId);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => copyBtn.textContent = "Copy", 1500);
+    } catch {
+      alert(`UPI ID: ${FARM.upiId}`);
+    }
+  });
+}
+
+const yearEl = document.getElementById("year");
+if (yearEl) {
+  yearEl.textContent = new Date().getFullYear();
+}
