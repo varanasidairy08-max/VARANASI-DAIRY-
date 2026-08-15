@@ -55,7 +55,7 @@ if (FARM.qrImage) {
 const phoneLink = document.querySelector("[data-phone-link]");
 phoneLink.href = `tel:${FARM.phone}`;
 
-const waLink = document.querySelector("[data-whatsapp-link]");
+const waLink = document.querySelectorAll("[data-whatsapp-link]");
 waLink.href = `https://wa.me/${FARM.whatsapp}?text=${encodeURIComponent("Hello! I would like to order fresh dairy products.")}`;
 
 document.getElementById("copy-upi").addEventListener("click", async () => {
